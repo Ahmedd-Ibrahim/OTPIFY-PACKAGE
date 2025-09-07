@@ -1,14 +1,14 @@
 <?php
 
-namespace Bim\Otpify\Drivers;
+namespace Bbim\Otpify\Drivers;
 
 use App\Support\Sms\Events\SmsSent;
 use Closure;
 use Illuminate\Http\Request;
-use Bim\Otpify\Contracts\{Otpifiable, OtpifyDriverInterface};
-use Bim\Otpify\Exceptions\{OtpCodeAdditionalCheckException, OtpCodeAlreadyUsedException, OtpCodeExpiredException, OtpCodeIncorrectException, OtpCodeNotFoundException};
-use Bim\Otpify\Models\OtpifyCode;
-use Bim\Otpify\Traits\CanOtpifyCode;
+use Bbim\Otpify\Contracts\{Otpifiable, OtpifyDriverInterface};
+use Bbim\Otpify\Exceptions\{OtpCodeAdditionalCheckException, OtpCodeAlreadyUsedException, OtpCodeExpiredException, OtpCodeIncorrectException, OtpCodeNotFoundException};
+use Bbim\Otpify\Models\OtpifyCode;
+use Bbim\Otpify\Traits\CanOtpifyCode;
 
 class FakeDriver implements OtpifyDriverInterface
 {

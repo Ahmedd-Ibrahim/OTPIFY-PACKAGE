@@ -1,6 +1,6 @@
 <?php
 
-namespace Bim\Otpify\Traits;
+namespace Bbim\Otpify\Traits;
 
 use App\Enums\VerificationMethod;
 use App\Models\User;
@@ -9,20 +9,20 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use Bim\Otpify\Contracts\Otpifiable;
-use Bim\Otpify\Drivers\AbsherDriver;
-use Bim\Otpify\Drivers\EmailDriver;
-use Bim\Otpify\Drivers\FakeAbsherDriver;
-use Bim\Otpify\Drivers\FakeDriver;
-use Bim\Otpify\Drivers\TwilioSmsDriver;
-use Bim\Otpify\Exceptions\OtpCodeAdditionalCheckException;
-use Bim\Otpify\Exceptions\OtpCodeAlreadyUsedException;
-use Bim\Otpify\Exceptions\OtpCodeExpiredException;
-use Bim\Otpify\Exceptions\OtpCodeIncorrectException;
-use Bim\Otpify\Exceptions\OtpCodeNotFoundException;
-use Bim\Otpify\Exceptions\OtpifiableNotEqualAuthUserException;
-use Bim\Otpify\Facades\Otpify;
-use Bim\Otpify\Models\OtpifyCode;
+use Bbim\Otpify\Contracts\Otpifiable;
+use Bbim\Otpify\Drivers\AbsherDriver;
+use Bbim\Otpify\Drivers\EmailDriver;
+use Bbim\Otpify\Drivers\FakeAbsherDriver;
+use Bbim\Otpify\Drivers\FakeDriver;
+use Bbim\Otpify\Drivers\TwilioSmsDriver;
+use Bbim\Otpify\Exceptions\OtpCodeAdditionalCheckException;
+use Bbim\Otpify\Exceptions\OtpCodeAlreadyUsedException;
+use Bbim\Otpify\Exceptions\OtpCodeExpiredException;
+use Bbim\Otpify\Exceptions\OtpCodeIncorrectException;
+use Bbim\Otpify\Exceptions\OtpCodeNotFoundException;
+use Bbim\Otpify\Exceptions\OtpifiableNotEqualAuthUserException;
+use Bbim\Otpify\Facades\Otpify;
+use Bbim\Otpify\Models\OtpifyCode;
 
 trait CanOtpifyCode
 {

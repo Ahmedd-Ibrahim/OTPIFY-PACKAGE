@@ -1,6 +1,6 @@
 <?php
 
-namespace Bim\Otpify\Contracts;
+namespace Bbim\Otpify\Contracts;
 
 use Illuminate\Http\Request;
 

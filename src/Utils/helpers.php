@@ -1,6 +1,6 @@
 <?php
 
-use Bim\Otpify\Contracts\Otpifiable;
+use Bbim\Otpify\Contracts\Otpifiable;
 
 if (! function_exists('generateRandomCode')) {
     function generateRandomCode($digits)

@@ -1,8 +1,8 @@
 <?php
 
-namespace Bim\Otpify\Facades;
+namespace Bbim\Otpify\Facades;
 
-use Bim\Otpify\Models\OtpifyCode;
+use Bbim\Otpify\Models\OtpifyCode;
 use Illuminate\Support\Facades\Facade;
 
 /**

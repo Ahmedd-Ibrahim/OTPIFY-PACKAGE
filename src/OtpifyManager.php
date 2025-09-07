@@ -1,17 +1,17 @@
 <?php
 
-namespace Bim\Otpify;
+namespace Bbim\Otpify;
 
 use Illuminate\Support\Manager;
 use Illuminate\Validation\ValidationException;
-use Bim\Otpify\Contracts\OtpifyDriverInterface;
-use Bim\Otpify\Drivers\AbsherDriver;
-use Bim\Otpify\Drivers\AuthorizationDriver;
-use Bim\Otpify\Drivers\EmailDriver;
-use Bim\Otpify\Drivers\FakeAbsherDriver;
-use Bim\Otpify\Drivers\FakeAuthorizationDriver;
-use Bim\Otpify\Drivers\TwilioSmsDriver;
-use Bim\Otpify\Traits\CanBeAuthorized;
+use Bbim\Otpify\Contracts\OtpifyDriverInterface;
+use Bbim\Otpify\Drivers\AbsherDriver;
+use Bbim\Otpify\Drivers\AuthorizationDriver;
+use Bbim\Otpify\Drivers\EmailDriver;
+use Bbim\Otpify\Drivers\FakeAbsherDriver;
+use Bbim\Otpify\Drivers\FakeAuthorizationDriver;
+use Bbim\Otpify\Drivers\TwilioSmsDriver;
+use Bbim\Otpify\Traits\CanBeAuthorized;
 
 class OtpifyManager extends Manager
 {

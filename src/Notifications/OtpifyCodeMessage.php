@@ -1,6 +1,6 @@
 <?php
 
-namespace Bim\Otpify\Notifications;
+namespace Bbim\Otpify\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;

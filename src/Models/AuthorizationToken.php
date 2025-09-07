@@ -1,6 +1,6 @@
 <?php
 
-namespace Bim\Otpify\Models;
+namespace Bbim\Otpify\Models;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

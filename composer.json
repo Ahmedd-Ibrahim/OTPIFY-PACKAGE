@@ -1,13 +1,13 @@
 {
-    "name": "bim/otpify",
+    "name": "bbim/otpify",
     "description": "Laravel OTP verification library with multiple drivers",
     "type": "library",
     "license": "MIT",
     "keywords": ["laravel", "otp", "verification", "sms", "email"],
     "authors": [
         {
-            "name": "BIM Team",
-            "email": "admin@bim.com"
+            "name": "Bbim Team",
+            "email": "admin@bbim.com"
         }
     ],
     "require": {
@@ -20,21 +20,21 @@
     },
     "autoload": {
         "psr-4": {
-            "Bim\\Otpify\\": "src/"
+            "Bbim\\Otpify\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Bim\\Otpify\\Tests\\": "tests/"
+            "Bbim\\Otpify\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Bim\\Otpify\\Providers\\OtpifyServiceProvider"
+                "Bbim\\Otpify\\Providers\\OtpifyServiceProvider"
             ],
             "aliases": {
-                "Otpify": "Bim\\Otpify\\Facades\\Otpify"
+                "Otpify": "Bbim\\Otpify\\Facades\\Otpify"
             }
         }
     },

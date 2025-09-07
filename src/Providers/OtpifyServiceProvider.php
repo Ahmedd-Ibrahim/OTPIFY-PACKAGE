@@ -1,10 +1,10 @@
 <?php
 
-namespace Bim\Otpify\Providers;
+namespace Bbim\Otpify\Providers;
 
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\ServiceProvider;
-use Bim\Otpify\OtpifyManager;
+use Bbim\Otpify\OtpifyManager;
 
 class OtpifyServiceProvider extends ServiceProvider
 {

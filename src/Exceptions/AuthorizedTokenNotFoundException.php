@@ -1,6 +1,6 @@
 <?php
 
-namespace Bim\Otpify\Exceptions;
+namespace Bbim\Otpify\Exceptions;
 
 use Exception;
 

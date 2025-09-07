@@ -1,21 +1,21 @@
 <?php
 
-namespace Bim\Otpify\Drivers;
+namespace Bbim\Otpify\Drivers;
 
 use App\Models\User;
 use App\Support\Sms\Sms;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Bim\Otpify\Contracts\Otpifiable;
-use Bim\Otpify\Contracts\OtpifyDriverInterface;
-use Bim\Otpify\Exceptions\OtpCodeAdditionalCheckException;
-use Bim\Otpify\Exceptions\OtpCodeAlreadyUsedException;
-use Bim\Otpify\Exceptions\OtpCodeExpiredException;
-use Bim\Otpify\Exceptions\OtpCodeIncorrectException;
-use Bim\Otpify\Exceptions\OtpCodeNotFoundException;
-use Bim\Otpify\Models\OtpifyCode;
-use Bim\Otpify\Traits\CanOtpifyCode;
+use Bbim\Otpify\Contracts\Otpifiable;
+use Bbim\Otpify\Contracts\OtpifyDriverInterface;
+use Bbim\Otpify\Exceptions\OtpCodeAdditionalCheckException;
+use Bbim\Otpify\Exceptions\OtpCodeAlreadyUsedException;
+use Bbim\Otpify\Exceptions\OtpCodeExpiredException;
+use Bbim\Otpify\Exceptions\OtpCodeIncorrectException;
+use Bbim\Otpify\Exceptions\OtpCodeNotFoundException;
+use Bbim\Otpify\Models\OtpifyCode;
+use Bbim\Otpify\Traits\CanOtpifyCode;
 
 class AuthorizationDriver implements OtpifyDriverInterface
 {

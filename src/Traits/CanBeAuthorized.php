@@ -1,6 +1,6 @@
 <?php
 
-namespace Bim\Otpify\Traits;
+namespace Bbim\Otpify\Traits;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Bim\Otpify\Models\AuthorizationToken;
+use Bbim\Otpify\Models\AuthorizationToken;
 
 trait CanBeAuthorized
 {

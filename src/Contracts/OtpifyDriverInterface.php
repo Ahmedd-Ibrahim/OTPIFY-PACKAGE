@@ -1,9 +1,9 @@
 <?php
 
-namespace Bim\Otpify\Contracts;
+namespace Bbim\Otpify\Contracts;
 
 use Illuminate\Http\Request;
-use Bim\Otpify\Models\OtpifyCode;
+use Bbim\Otpify\Models\OtpifyCode;
 
 interface OtpifyDriverInterface
 {

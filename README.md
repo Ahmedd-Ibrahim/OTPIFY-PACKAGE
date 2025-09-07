@@ -14,7 +14,7 @@ A comprehensive Laravel package for OTP (One-Time Password) verification with mu
 ## Installation
 
 ```bash
-composer require bim/otpify
+composer require bbim/otpify
 ```
 
 ## Configuration
@@ -22,7 +22,7 @@ composer require bim/otpify
 Publish the configuration file:
 
 ```bash
-php artisan vendor:publish --provider="Bim\Otpify\Providers\OtpifyServiceProvider"
+php artisan vendor:publish --provider="Bbim\Otpify\Providers\OtpifyServiceProvider"
 ```
 
 ## Usage
@@ -30,7 +30,7 @@ php artisan vendor:publish --provider="Bim\Otpify\Providers\OtpifyServiceProvide
 ### Basic Usage
 
 ```php
-use Bim\Otpify\Facades\Otpify;
+use Bbim\Otpify\Facades\Otpify;
 
 // Generate OTP
 $otp = Otpify::generate('user@example.com');
