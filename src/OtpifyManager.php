@@ -81,23 +81,54 @@ class OtpifyManager extends Manager
     /**
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function generateAuthorizationToken(array $data): string
+    public function generateAuthorizationToken(array $data, int $maxAttempts = 5): string
     {
-        try {
-            $plainTextToken = $this->generateRandomToken();
+        $attempts = 0;
 
-            $data['token'] = hash('sha256', $plainTextToken);
+        do {
+            try {
+                $plainTextToken = $this->generateRandomToken();
+                $data['token'] = hash('sha256', $plainTextToken);
+                $authorizationToken = $this->createAuthorizationToken($data);
 
-            $authorizationToken = $this->createAuthorizationToken($data);
+                return $authorizationToken->id.'|'.$plainTextToken;
+            } catch (ValidationException $exception) {
+                $attempts++;
 
-            return $authorizationToken->id.'|'.$plainTextToken;
-        } catch (ValidationException $exception) {
-            return $this->generateAuthorizationToken($data);
-        }
+                if ($attempts >= $maxAttempts) {
+                    throw new \RuntimeException(
+                        'Failed to generate unique authorization token after ' . $maxAttempts . ' attempts',
+                        0,
+                        $exception
+                    );
+                }
+            }
+        } while ($attempts < $maxAttempts);
+
+        throw new \RuntimeException('Unexpected error in token generation');
     }
 
     public function verifyAuthorizationToken(string $token, string $area): bool
     {
         return $this->verifyToken($token, $area);
+    }
+
+    /**
+     * Create a custom driver instance.
+     *
+     * @param  string  $driver
+     * @return mixed
+     */
+    protected function createDriver($driver)
+    {
+        // Check if custom driver is configured
+        $customDriverClass = config("otpify.custom_drivers.{$driver}");
+
+        if ($customDriverClass && class_exists($customDriverClass)) {
+            return $this->app->make($customDriverClass);
+        }
+
+        // Fall back to built-in driver creation
+        return parent::createDriver($driver);
     }
 }

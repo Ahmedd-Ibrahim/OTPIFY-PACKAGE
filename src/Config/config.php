@@ -48,6 +48,132 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Verification Methods
+    |--------------------------------------------------------------------------
+    |
+    | Map drivers to their verification methods (email or phone).
+    |
+    */
+    'verification_methods' => [
+        'twilio' => 'phone',
+        'email' => 'email',
+        'fake_absher' => 'email',
+        'absher' => 'email',
+        'fake_authorization' => 'email',
+        'authorization' => 'email',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Custom Drivers
+    |--------------------------------------------------------------------------
+    |
+    | Register your own custom OTP drivers here.
+    |
+    | Example:
+    | 'custom_drivers' => [
+    |     'whatsapp' => \App\Otpify\Drivers\WhatsAppDriver::class,
+    | ],
+    |
+    */
+    'custom_drivers' => [
+        // Add your custom drivers here
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Models
+    |--------------------------------------------------------------------------
+    |
+    | Specify which models to use for OTP functionality. You can override
+    | these with your own models if you need custom functionality.
+    |
+    */
+    'models' => [
+        'otp_code' => \Bbim\Otpify\Models\OtpifyCode::class,
+        'authorization_token' => \Bbim\Otpify\Models\AuthorizationToken::class,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Rate Limiting
+    |--------------------------------------------------------------------------
+    |
+    | Configure rate limiting for OTP operations to prevent abuse.
+    |
+    */
+    'rate_limiting' => [
+        'enabled' => env('OTPIFY_RATE_LIMITING_ENABLED', true),
+        'max_sends' => env('OTPIFY_MAX_SENDS', 3),
+        'decay_minutes' => env('OTPIFY_RATE_LIMIT_DECAY', 10),
+        'max_verify_attempts' => env('OTPIFY_MAX_VERIFY_ATTEMPTS', 5),
+        'lockout_minutes' => env('OTPIFY_LOCKOUT_MINUTES', 30),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Events Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Control which OTP events are dispatched. You can enable/disable
+    | specific events to optimize performance or reduce noise.
+    |
+    | Global Control:
+    | - enabled: Master switch for all events
+    | - individual: Control each event separately
+    |
+    */
+    'events' => [
+        // Master switch - controls all events
+        'enabled' => env('OTPIFY_EVENTS_ENABLED', true),
+
+        // Individual event controls
+        'individual' => [
+            'otp_sending' => env('OTPIFY_EVENT_OTP_SENDING', true),
+            'otp_sent' => env('OTPIFY_EVENT_OTP_SENT', true),
+            'otp_verifying' => env('OTPIFY_EVENT_OTP_VERIFYING', true),
+            'otp_verified' => env('OTPIFY_EVENT_OTP_VERIFIED', true),
+            'otp_verification_failed' => env('OTPIFY_EVENT_OTP_VERIFICATION_FAILED', true),
+        ],
+
+        // Quick presets for common scenarios
+        'presets' => [
+            'all_enabled' => [
+                'otp_sending' => true,
+                'otp_sent' => true,
+                'otp_verifying' => true,
+                'otp_verified' => true,
+                'otp_verification_failed' => true,
+            ],
+            'all_disabled' => [
+                'otp_sending' => false,
+                'otp_sent' => false,
+                'otp_verifying' => false,
+                'otp_verified' => false,
+                'otp_verification_failed' => false,
+            ],
+            'critical_only' => [
+                'otp_sending' => false,
+                'otp_sent' => true,
+                'otp_verifying' => false,
+                'otp_verified' => true,
+                'otp_verification_failed' => true,
+            ],
+            'debug_mode' => [
+                'otp_sending' => true,
+                'otp_sent' => true,
+                'otp_verifying' => true,
+                'otp_verified' => true,
+                'otp_verification_failed' => true,
+            ],
+        ],
+
+        // Current preset (can be overridden by individual settings)
+        'preset' => env('OTPIFY_EVENTS_PRESET', 'all_enabled'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | OTP Drivers
     |--------------------------------------------------------------------------
     |

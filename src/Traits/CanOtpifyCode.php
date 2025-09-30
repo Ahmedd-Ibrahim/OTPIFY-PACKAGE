@@ -2,19 +2,12 @@
 
 namespace Bbim\Otpify\Traits;
 
-use App\Enums\VerificationMethod;
-use App\Models\User;
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Bbim\Otpify\Contracts\Otpifiable;
-use Bbim\Otpify\Drivers\AbsherDriver;
-use Bbim\Otpify\Drivers\EmailDriver;
-use Bbim\Otpify\Drivers\FakeAbsherDriver;
-use Bbim\Otpify\Drivers\FakeDriver;
-use Bbim\Otpify\Drivers\TwilioSmsDriver;
 use Bbim\Otpify\Exceptions\OtpCodeAdditionalCheckException;
 use Bbim\Otpify\Exceptions\OtpCodeAlreadyUsedException;
 use Bbim\Otpify\Exceptions\OtpCodeExpiredException;
@@ -23,9 +16,11 @@ use Bbim\Otpify\Exceptions\OtpCodeNotFoundException;
 use Bbim\Otpify\Exceptions\OtpifiableNotEqualAuthUserException;
 use Bbim\Otpify\Facades\Otpify;
 use Bbim\Otpify\Models\OtpifyCode;
+use Bbim\Otpify\Traits\DispatchesOtpEvents;
 
 trait CanOtpifyCode
 {
+    use DispatchesOtpEvents;
     /**
      *  createOtpifyCode
      *
@@ -38,7 +33,9 @@ trait CanOtpifyCode
         Model|Otpifiable|null $initiator = null,
         array $data = []
     ): OtpifyCode {
-        return OtpifyCode::create([
+        $modelClass = $this->getOtpifyCodeModel();
+
+        return $modelClass::create([
             'id' => (string) Str::uuid(),
             'initiator_id' => optional($initiator)->getKey(),
             'initiator_type' => optional($initiator)->getMorphClass(),
@@ -60,28 +57,37 @@ trait CanOtpifyCode
      */
     public function verifyOtpifyCode(OtpifyCode $otpifyCode, Request $request, $code, ?Closure $additionalCheckCallback = null): void
     {
-        if (auth()->user() != null) {
-            if (auth()->user()->getAuthIdentifier() !== $otpifyCode->otpifiable_id) {
-                throw new OtpifiableNotEqualAuthUserException();
+        $this->dispatchOtpVerifying($otpifyCode, $code);
+
+        try {
+            if (auth()->user() != null) {
+                if (auth()->user()->getAuthIdentifier() !== $otpifyCode->otpifiable_id) {
+                    throw new OtpifiableNotEqualAuthUserException();
+                }
             }
-        }
 
-        if (! Hash::check($code, $otpifyCode->otp_code)) {
-            throw new OtpCodeIncorrectException;
-        }
-
-        if ($otpifyCode->expired_at != null) {
-            throw new OtpCodeAlreadyUsedException;
-        }
-
-        if ($this->isCodeExpired($otpifyCode->expiration_date)) {
-            throw new OtpCodeExpiredException;
-        }
-
-        if ($additionalCheckCallback) {
-            if (! $additionalCheckCallback($request, $otpifyCode)) {
-                throw new OtpCodeAdditionalCheckException;
+            if (! Hash::check($code, $otpifyCode->otp_code)) {
+                throw new OtpCodeIncorrectException;
             }
+
+            if ($otpifyCode->expired_at != null) {
+                throw new OtpCodeAlreadyUsedException;
+            }
+
+            if ($this->isCodeExpired($otpifyCode->expiration_date)) {
+                throw new OtpCodeExpiredException;
+            }
+
+            if ($additionalCheckCallback) {
+                if (! $additionalCheckCallback($request, $otpifyCode)) {
+                    throw new OtpCodeAdditionalCheckException;
+                }
+            }
+
+            $this->dispatchOtpVerified($otpifyCode);
+        } catch (\Throwable $e) {
+            $this->dispatchOtpVerificationFailed($otpifyCode, $code, $e);
+            throw $e;
         }
     }
 
@@ -90,7 +96,8 @@ trait CanOtpifyCode
      */
     public function getOtpifyCode($vid): OtpifyCode
     {
-        $otpifyCode = OtpifyCode::where('id', $vid)->first();
+        $modelClass = $this->getOtpifyCodeModel();
+        $otpifyCode = $modelClass::where('id', $vid)->first();
 
         if (! $otpifyCode) {
             throw new OtpCodeNotFoundException;
@@ -109,7 +116,7 @@ trait CanOtpifyCode
         $otpifyCode->update(['expired_at' => now()]);
     }
 
-    public function createAuthorizationToken(array $data, User $user)
+    public function createAuthorizationToken(array $data, Model|Otpifiable $user)
     {
         return Otpify::generateAuthorizationToken($data, $user);
     }
@@ -124,9 +131,17 @@ trait CanOtpifyCode
     }
     private function getVerificationMethod(): string
     {
-        return match (get_class()) {
-            TwilioSmsDriver::class => VerificationMethod::Phone,
-            EmailDriver::class, FakeDriver::class, FakeAbsherDriver::class, AbsherDriver::class => VerificationMethod::Email,
-        };
+        $driverName = $this->getDriverName();
+        return config("otpify.verification_methods.{$driverName}", 'email');
+    }
+
+    /**
+     * Get the OtpifyCode model class.
+     *
+     * @return string
+     */
+    protected function getOtpifyCodeModel(): string
+    {
+        return config('otpify.models.otp_code', \Bbim\Otpify\Models\OtpifyCode::class);
     }
 }

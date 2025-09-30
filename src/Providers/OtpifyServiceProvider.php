@@ -2,7 +2,6 @@
 
 namespace Bbim\Otpify\Providers;
 
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\ServiceProvider;
 use Bbim\Otpify\OtpifyManager;
 
@@ -20,26 +19,24 @@ class OtpifyServiceProvider extends ServiceProvider
 
     /**
      * Boot the application events.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         $this->registerConfig();
-        $this->loadMigrationsFrom(base_path('libs/Otpify/Database/Migrations'));
+        $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
         $this->registerTranslations();
+        $this->registerCommands();
     }
 
     /**
      * Register the service provider.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
         $this->app->singleton('otpify', function ($app) {
             return new OtpifyManager($app);
         });
+
         $this->app->singleton('otpify.store', function ($app) {
             return $app->make('otpify')->driver();
         });
@@ -47,29 +44,39 @@ class OtpifyServiceProvider extends ServiceProvider
 
     /**
      * Register config.
-     *
-     * @return void
      */
-    protected function registerConfig()
+    protected function registerConfig(): void
     {
         $this->publishes([
-            base_path('libs/Otpify/Config/config.php') => config_path('otpify.php'),
+            __DIR__ . '/../Config/config.php' => config_path('otpify.php'),
         ], 'config');
 
         $this->mergeConfigFrom(
-            base_path('libs/Otpify/Config/config.php'), 'otpify'
+            __DIR__ . '/../Config/config.php',
+            'otpify'
         );
     }
 
     /**
      * Register translations.
-     *
-     * @return void
      */
-    protected function registerTranslations()
+    protected function registerTranslations(): void
     {
         $this->loadTranslationsFrom(
-            base_path('libs/Otpify/Resources/lang'), 'otpify'
+            __DIR__ . '/../Resources/lang',
+            'otpify'
         );
+    }
+
+    /**
+     * Register console commands.
+     */
+    protected function registerCommands(): void
+    {
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                \Bbim\Otpify\Console\Commands\EventControlCommand::class,
+            ]);
+        }
     }
 }
